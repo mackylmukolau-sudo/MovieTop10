@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — 🎬 Топ-10 Фільмів</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <!-- Google Fonts: Bebas Neue + Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+    <style>
+        :root {
+            --bg-dark:    #0d0d0f;
+            --bg-card:    #141417;
+            --bg-card2:   #1a1a1f;
+            --accent:     #e8b84b;
+            --accent2:    #c9973a;
+            --text-main:  #f0ece4;
+            --text-muted: #8a8690;
+            --border:     #2a2a32;
+            --danger:     #e05252;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            min-height: 100vh;
+        }
+
+        /* ── Navbar ── */
+        .navbar {
+            background: rgba(13,13,15,.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: .85rem 0;
+        }
+        .navbar-brand {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.7rem;
+            letter-spacing: 2px;
+            color: var(--accent) !important;
+        }
+        .navbar-brand span { color: var(--text-main); }
+        .nav-link {
+            color: var(--text-muted) !important;
+            font-size: .85rem;
+            font-weight: 500;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            transition: color .2s;
+        }
+        .nav-link:hover, .nav-link.active { color: var(--accent) !important; }
+
+        /* ── Main wrapper ── */
+        main { padding: 2.5rem 0 4rem; min-height: calc(100vh - 130px); }
+
+        /* ── Alert messages ── */
+        .alert-success {
+            background: rgba(232,184,75,.12);
+            border: 1px solid rgba(232,184,75,.3);
+            color: var(--accent);
+            border-radius: 8px;
+        }
+
+        /* ── Buttons ── */
+        .btn-gold {
+            background: var(--accent);
+            color: #0d0d0f;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            transition: background .2s, transform .15s;
+        }
+        .btn-gold:hover { background: var(--accent2); color: #0d0d0f; transform: translateY(-1px); }
+
+        .btn-outline-gold {
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            background: transparent;
+            border-radius: 6px;
+            transition: all .2s;
+        }
+        .btn-outline-gold:hover { background: var(--accent); color: #0d0d0f; }
+
+        /* ── Forms ── */
+        .form-control, .form-select {
+            background: var(--bg-card2);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            border-radius: 8px;
+        }
+        .form-control:focus, .form-select:focus {
+            background: var(--bg-card2);
+            border-color: var(--accent);
+            color: var(--text-main);
+            box-shadow: 0 0 0 3px rgba(232,184,75,.15);
+        }
+        .form-label { color: var(--text-muted); font-size: .82rem; text-transform: uppercase; letter-spacing: .5px; }
+        .form-control::placeholder { color: #4a4850; }
+        textarea.form-control { resize: vertical; }
+
+        /* ── Card ── */
+        .card-dark {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        /* ── Footer ── */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 1.2rem 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: .8rem;
+        }
+    </style>
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" asp-controller="Movies" asp-action="Index">
+            🎬 ТОП<span>-10</span>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <i class="bi bi-list fs-4" style="color:var(--accent)"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto gap-1">
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Movies" asp-action="Index">
+                        <i class="bi bi-grid me-1"></i>Фільми
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Movies" asp-action="Create">
+                        <i class="bi bi-plus-circle me-1"></i>Додати
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <div class="container">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>@TempData["SuccessMessage"]
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @RenderBody()
+    </div>
+</main>
+
+<footer>
+    <span>© @DateTime.Now.Year — Колекція найкращих фільмів усіх часів</span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
